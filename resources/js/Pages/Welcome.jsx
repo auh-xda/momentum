@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from '@inertiajs/react';
 
 export default function Welcome() {
   return (
@@ -7,6 +8,9 @@ export default function Welcome() {
       <p className="mt-2 text-gray-600">
         Your Laravel 12 + Inertia + React stack is ready!
       </p>
+
+      <Link href="/users">Users</Link>
+
     </div>
   )
 }
