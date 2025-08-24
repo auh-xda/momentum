@@ -21,10 +21,6 @@ return new class extends Migration
             $table->string('password');
             $table->string('phone')->nullable();
             $table->timestamps();
-
-            // To do
-//            $table->foreignId('role_id')->constrained()->cascadeOnDelete(); // role
-//            $table->foreignId('organization_id')->constrained()->cascadeOnDelete(); // belongs to org
         });
     }
 

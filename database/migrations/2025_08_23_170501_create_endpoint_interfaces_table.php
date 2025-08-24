@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('form_field_values', function (Blueprint $table) {
+        Schema::create('endpoint_interfaces', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('form_field_id')->constrained()->cascadeOnDelete();
-            $table->morphs('model');
-            $table->text('value')->nullable();
+            $table->foreignId('endpoint_id')->constrained('endpoints')->cascadeOnDelete();
+            $table->string('name');
+            $table->string('mac')->nullable();
             $table->timestamps();
         });
     }
@@ -25,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('form_field_values');
+        Schema::dropIfExists('endpoint_interfaces');
     }
 };

@@ -13,12 +13,18 @@ return new class extends Migration
     {
         Schema::create('endpoints', function (Blueprint $table) {
             $table->id();
-            $table->string('uuid');
+            $table->uuid();
             $table->string('hostname');
             $table->string('host_id')->nullable();
             $table->string('serial_number')->nullable();
+            $table->string('public_ip')->nullable();
+            $table->string('os')->nullable();
+            $table->string('os_version')->nullable();
+            $table->unsignedBigInteger('uptime')->nullable();
+            $table->unsignedBigInteger('boot_time')->nullable();
+            $table->string('family')->nullable();
             $table->string('mac_address')->nullable();
-            $table->foreignId('organization_id')->constrained()->cascadeOnDelete();
+            $table->bigInteger('organization_id');
             $table->timestamps();
         });
     }

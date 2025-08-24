@@ -1,0 +1,321 @@
+{
+    "system_form": {
+        "form_id": null,
+        "form_name": "System Info",
+        "form_order": 1,
+        "form_fields": [
+            {
+                "key": "host_id",
+                "label": "Host UUID",
+                "type": "text",
+                "order": 1,
+                "required": true,
+                "readonly": true
+            },
+            {
+                "key": "hostname",
+                "label": "Hostname",
+                "type": "text",
+                "order": 2,
+                "required": true
+            },
+            {
+                "key": "product_serial",
+                "label": "Product Serial",
+                "type": "text",
+                "order": 3,
+                "required": true,
+                "readonly": true
+            },
+            {
+                "key": "public_ip",
+                "label": "Public IP",
+                "type": "text",
+                "order": 4,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "os",
+                "label": "Operating System",
+                "type": "text",
+                "order": 5,
+                "required": true,
+                "readonly": true
+            },
+            {
+                "key": "os_version",
+                "label": "OS Version",
+                "type": "text",
+                "order": 6,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "uptime",
+                "label": "Uptime (seconds)",
+                "type": "number",
+                "order": 7,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "boot_time",
+                "label": "Boot Time (epoch)",
+                "type": "number",
+                "order": 8,
+                "required": false,
+                "readonly": true
+            }
+        ]
+    },
+    "battery_form": {
+        "form_id": null,
+        "form_name": "Battery Info",
+        "form_order": 2,
+        "form_fields": [
+            {
+                "key": "battery_vendor",
+                "label": "Battery Vendor",
+                "type": "text",
+                "order": 1,
+                "required": false
+            },
+            {
+                "key": "battery_model",
+                "label": "Battery Model",
+                "type": "text",
+                "order": 2,
+                "required": false
+            },
+            {
+                "key": "battery_serial",
+                "label": "Battery Serial",
+                "type": "text",
+                "order": 3,
+                "required": true
+            },
+            {
+                "key": "battery_status",
+                "label": "Battery Status",
+                "type": "text",
+                "order": 4,
+                "placeholder": "Charging/Discharging",
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "battery_capacity",
+                "label": "Battery Capacity (%)",
+                "type": "number",
+                "order": 5,
+                "required": false,
+                "readonly": true
+            }
+        ]
+    },
+    "network_form": {
+        "form_id": null,
+        "form_name": "Network Interfaces",
+        "form_order": 3,
+        "form_fields": [
+            {
+                "key": "interface_name",
+                "label": "Interface Name",
+                "type": "text",
+                "order": 1,
+                "required": true,
+                "readonly": true
+            },
+            {
+                "key": "mac_address",
+                "label": "MAC Address",
+                "type": "text",
+                "order": 2,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "ip_addresses",
+                "label": "IP Addresses",
+                "type": "array",
+                "order": 3,
+                "required": false,
+                "readonly": true
+            }
+        ]
+    },
+    "memory_form": {
+        "form_id": null,
+        "form_name": "Memory Info",
+        "form_order": 4,
+        "form_fields": [
+            {
+                "key": "memory_total",
+                "label": "Total Memory (bytes)",
+                "type": "number",
+                "order": 1,
+                "required": true,
+                "readonly": true
+            },
+            {
+                "key": "memory_used",
+                "label": "Used Memory (bytes)",
+                "type": "number",
+                "order": 2,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "memory_free",
+                "label": "Free Memory (bytes)",
+                "type": "number",
+                "order": 3,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "memory_usage_percent",
+                "label": "Usage (%)",
+                "type": "number",
+                "order": 4,
+                "required": false,
+                "readonly": true
+            }
+        ]
+    },
+    "disk_form": {
+        "form_id": null,
+        "form_name": "Disk Partitions",
+        "form_order": 5,
+        "form_fields": [
+            {
+                "key": "disk_device",
+                "label": "Device",
+                "type": "text",
+                "order": 1,
+                "required": true,
+                "readonly": true
+            },
+            {
+                "key": "disk_mountpoint",
+                "label": "Mount Point",
+                "type": "text",
+                "order": 2,
+                "required": true,
+                "readonly": true
+            },
+            {
+                "key": "disk_fstype",
+                "label": "Filesystem Type",
+                "type": "text",
+                "order": 3,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "disk_total",
+                "label": "Total Space (bytes)",
+                "type": "number",
+                "order": 4,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "disk_used",
+                "label": "Used Space (bytes)",
+                "type": "number",
+                "order": 5,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "disk_free",
+                "label": "Free Space (bytes)",
+                "type": "number",
+                "order": 6,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "disk_usage_percent",
+                "label": "Usage (%)",
+                "type": "number",
+                "order": 7,
+                "required": false,
+                "readonly": true
+            }
+        ]
+    },
+    "cpu_form": {
+        "form_id": null,
+        "form_name": "CPU Info",
+        "form_order": 6,
+        "form_fields": [
+            {
+                "key": "cpu_manufacturer",
+                "label": "Manufacturer",
+                "type": "text",
+                "order": 1,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "cpu_model",
+                "label": "Model",
+                "type": "text",
+                "order": 2,
+                "required": true,
+                "readonly": true
+            },
+            {
+                "key": "cpu_speed_mhz",
+                "label": "CPU Speed (MHz)",
+                "type": "number",
+                "order": 3,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "cpu_cores",
+                "label": "Total Cores",
+                "type": "number",
+                "order": 4,
+                "required": true,
+                "readonly": true
+            },
+            {
+                "key": "cpu_sockets",
+                "label": "Sockets",
+                "type": "number",
+                "order": 5,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "cpu_logical_processors",
+                "label": "Logical Processors",
+                "type": "number",
+                "order": 6,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "cpu_hyperthreading",
+                "label": "Hyperthreading Enabled",
+                "type": "boolean",
+                "order": 7,
+                "required": false,
+                "readonly": true
+            },
+            {
+                "key": "cpu_overall_usage",
+                "label": "Overall Usage (%)",
+                "type": "number",
+                "order": 8,
+                "required": false,
+                "readonly": true
+            }
+        ]
+    }
+}

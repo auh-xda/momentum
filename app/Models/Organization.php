@@ -12,6 +12,6 @@ class Organization extends Model
 
     public function clients()
     {
-        return $this->hasMany(Clients::class, 'organization_id', 'id');
+        return $this->hasMany(OrgClients::class, 'organization_id', 'id');
     }
 }

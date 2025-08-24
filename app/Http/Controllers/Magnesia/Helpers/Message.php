@@ -28,9 +28,9 @@ class Message extends Controller {
         return $this->message['magnesia_client_id'];
     }
 
-    public function value($key)
+    public function value($key, $ignore)
     {
-        return $this->parsed->value($key);
+        return $this->parsed->value($key, $ignore);
     }
 
     public function body()

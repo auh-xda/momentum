@@ -4,9 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class FormField extends Model
+class EndpointPowerStatus extends Model
 {
-    protected $table = 'form_fields';
+    protected $table = 'endpoint_power_statuses';
 
     protected $guarded = [];
 }

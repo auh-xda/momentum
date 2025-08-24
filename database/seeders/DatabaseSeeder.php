@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Artisan;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,11 +14,33 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $current = config('app.version');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $latest = json_decode(file_get_contents(storage_path('config.json')), true)['version'];
+
+        if (version_compare($latest, $current)) {
+            $versions = scandir(base_path('database/seeders/'));
+
+            foreach ($versions as $version) {
+                if ($version === '.' || $version === '..') {
+                    continue;
+                }
+
+                if (!is_dir(base_path('database/seeders/'.$version))) {
+                    continue;
+                }
+
+                $seederVersion = str_replace('_', '.', $version);
+                $seederVersion = str_replace('v.', '', $seederVersion);
+
+                if (!version_compare($latest, $seederVersion)) {
+                    continue;
+                }
+
+                $seederClass = 'Database\\Seeders\\'.$version.'\\DatabaseSeeder';
+
+                Artisan::call('db:seed', ['--class' => $seederClass]);
+            }
+        }
     }
 }

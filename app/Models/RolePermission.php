@@ -4,10 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class FormValue extends Model
+class RolePermission extends Model
 {
-
-    protected $table = 'form_field_values';
+    protected $table = 'role_permissions';
 
     protected $guarded = [];
 }

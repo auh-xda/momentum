@@ -17,6 +17,11 @@ class MessageParser {
         return $this;
     }
 
+    public function getParsed() : array
+    {
+        return $this->parsed;
+    }
+
     private function set(string $key, $value) : void
     {
         if (is_array($value)) {
@@ -28,7 +33,7 @@ class MessageParser {
         }
     }
 
-    public function value(string $key)
+    public function value(string $key, array $ignore = [])
     {
         $nested = explode(".", $key);
 
@@ -42,11 +47,10 @@ class MessageParser {
             }
         }
 
-        return $p;
-    }
+        foreach ($ignore as $keyToIgnore) {
+            unset($p[$keyToIgnore]);
+        }
 
-    public function __get($name)
-    {
-        return $this->v($name);
+        return $p;
     }
 }

@@ -4,9 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class FormFieldLabel extends Model
+class EndpointDiskUsage extends Model
 {
-    protected $table = 'form_field_labels';
+    protected $table = 'endpoint_disk_usages';
 
     protected $guarded = [];
 }

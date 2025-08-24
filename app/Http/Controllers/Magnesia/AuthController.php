@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Magnesia;
 
 use App\Http\Controllers\Controller;
-use App\Models\Clients;
+use App\Models\OrgClients;
 use App\Models\Endpoint;
 use App\Models\Organization;
 use App\Models\Tokens;
@@ -30,7 +30,7 @@ class AuthController extends Controller
             return response()->json(['message' => 'Unauthorized Auth Token'], 401);
         }
 
-        $client = Clients::where('client_id', $request['client_id'])->where('client_secret', $request['client_secret'])->first();
+        $client = OrgClients::where('client_id', $request['client_id'])->where('client_secret', $request['client_secret'])->first();
 
         if (!$client) {
             return response()->json(['message' => 'Invalid Client'], 401);
@@ -71,9 +71,9 @@ class AuthController extends Controller
             'phone' => '8082172145'
         ]);
 
-        $organisation->clients()->delete();
-
-        $client = $organisation->clients()->create(['client_id' => Str::random(47), 'client_secret' => Str::random(40)]);
+        if (!($client = $organisation->clients()->first())) {
+            $client = $organisation->clients()->create(['client_id' => Str::random(47), 'client_secret' => Str::random(40)]);
+        }
 
         return sprintf(
             "./magnesia --client_id=%s --client_secret=%s -api_key=%s -auth_token=%s",
