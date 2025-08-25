@@ -5,19 +5,19 @@ namespace App\Http\Controllers\Magnesia;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Magnesia\Helpers\Message;
 
-class MagnesiaHandler extends Controller
+class NatsHandler extends Controller
 {
 
     private Message $message;
 
-    private EndpointController $endpoint;
+    private NatsEndpointController $endpoint;
 
 
     public function __construct($messageBag)
     {
         $this->message = new Message($messageBag);
 
-        $this->endpoint =  new EndpointController();
+        $this->endpoint =  new NatsEndpointController();
     }
 
     public function handlePayload(): void

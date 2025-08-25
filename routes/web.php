@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\Momentum\EndpointController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return inertia('Welcome');
-});
 
-Route::get('/users', function() {
-    return inertia('Users');
+Route::get('/', [EndpointController::class, 'homePage']);
+
+Route::get('/endpoint/{uuid}/dashboard', [EndpointController::class, 'endpointDashboard']);
+
+Route::fallback(function () {
+   return inertia('ErrorPages/NotFound');
 });

@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Http\Controllers\Magnesia\MagnesiaHandler;
+use App\Http\Controllers\Magnesia\NatsHandler;
 use Basis\Nats\Client;
 use Basis\Nats\Configuration;
 use Basis\Nats\Message\Payload;
@@ -48,7 +48,7 @@ class NatsListen extends Command
 
             if ($message) {
                 try {
-                    (new MagnesiaHandler($message))->handlePayload();
+                    (new NatsHandler($message))->handlePayload();
                 } catch (\Exception $exception) {
                     dd($exception);
                 }

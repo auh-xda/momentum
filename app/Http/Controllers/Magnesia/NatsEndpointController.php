@@ -7,9 +7,10 @@ use App\Http\Controllers\Magnesia\Helpers\Message;
 use App\Http\Controllers\Magnesia\Helpers\MessageParser;
 use App\Models\OrgClients;
 use App\Models\Endpoint;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Arr;
 
-class EndpointController extends Controller
+class NatsEndpointController extends Controller
 {
 
     private Message $message;
@@ -128,13 +129,11 @@ class EndpointController extends Controller
         }
     }
 
-    public function getInfo($id)
+    public function getInfo($id): JsonResponse
     {
-        $e = Endpoint::with(['interface', 'memory', 'disk.currentUsage', 'powerCurrent.statusCurrent', 'cpuCurrent'])
-            ->findOrFail($id);
+        $relations = ['interface', 'memory', 'disk.currentUsage', 'powerCurrent.statusCurrent', 'cpuCurrent'];
 
-        return $this->successResponse('',  $e);
-
+        return $this->successResponse('', Endpoint::with($relations)->findOrFail($id));
     }
 }
 

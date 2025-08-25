@@ -14,4 +14,9 @@ class EndpointCpu extends Model
     {
         return $this->hasMany(EndpointCpuUsage::class, 'cpu_id');
     }
+
+    public function usageCurrent()
+    {
+        return $this->hasMany(EndpointCpuUsage::class, 'cpu_id')->latest()->limit(8);
+    }
 }

@@ -1,0 +1,37 @@
+<?php
+
+
+namespace App\Http\Controllers\Momentum;
+
+use App\Http\Controllers\Controller;
+use App\Models\Endpoint;
+
+
+class EndpointController extends Controller
+{
+    public function endpointDashboard($uuid)
+    {
+        $endpoint = Endpoint::with([
+            'interface', 'memory', 'disk.currentUsage',
+            'powerCurrent.statusCurrent',
+            'cpuCurrent.usageCurrent'
+        ])->where('uuid', $uuid)->first();
+
+        if (!$endpoint) {
+            return $this->errorResponse('Endpoint not found', 404);
+        }
+
+        return inertia('Dashboard', [
+            'power' => $endpoint->powerCurrent->only(['vendor', 'model', 'serial']) +
+                optional($endpoint->powerCurrent->statusCurrent)->only(['status', 'capacity']),
+            'memory' => $endpoint->memory,
+            'disk' => $endpoint->disk->toArray(),
+            'cpuInfo' => $endpoint->cpu->toArray(),
+        ]);
+    }
+
+    public function homePage()
+    {
+        return inertia('Momentum');
+    }
+}

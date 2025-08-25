@@ -1,5 +1,71 @@
-@import 'tailwindcss';
+/* resources/css/app.css */
 
+/* -----------------------------
+   Compact font for entire app
+----------------------------- */
+/* Compact font for entire app */
+body {
+    font-size: 0.75rem; /* smaller than before */
+    line-height: 1.2;
+}
+
+/* Compact Bootstrap elements */
+.btn,
+.card,
+.form-control,
+.table,
+.navbar,
+.navbar-brand,
+.table th,
+.table td,
+.badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.4rem;
+}
+
+/* Adjust card body padding */
+.card-body {
+    padding: 0.5rem 0.75rem !important;
+}
+
+/* Dark mode blue */
+body.bg-dark {
+    background-color: #0A1D2C !important;
+    color: #ffffff !important;
+}
+
+body.bg-dark .card,
+body.bg-dark .table,
+body.bg-dark .navbar {
+    background-color: #0A1D2C !important;
+    color: #ffffff !important;
+    border-color: #1a2b3c;
+}
+
+body.bg-dark .btn-secondary {
+    background-color: #1f3a57 !important;
+    border-color: #1f3a57 !important;
+    color: #ffffff !important;
+}
+
+body.bg-dark .table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #112537;
+}
+
+body.bg-dark .form-control {
+    background-color: #112537;
+    color: #ffffff;
+    border-color: #1a2b3c;
+}
+
+/* Scale entire UI to look like 80% zoom at 100% */
+html {
+    font-size: 12px; /* default is 16px; 12px gives ~75% scale */
+}
+
+/* -----------------------------
+   Font theme variable
+----------------------------- */
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
@@ -7,5 +73,5 @@
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    'Segoe UI Symbol', 'Noto Color Emoji';
 }
