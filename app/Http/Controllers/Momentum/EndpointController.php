@@ -34,4 +34,13 @@ class EndpointController extends Controller
     {
         return inertia('Momentum');
     }
+
+    public function endpointList()
+    {
+        $endpoints = Endpoint::paginate(10);
+
+        return inertia('EndpointList', [
+            'endpoints' => $endpoints,
+        ]);
+    }
 }

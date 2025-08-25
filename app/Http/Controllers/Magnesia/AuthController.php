@@ -23,17 +23,17 @@ class AuthController extends Controller
         $request = Arr::only($request->all(), self::$authParams);
 
         if (env('MAGNESIA_API_KEY') != $request['api_key']) {
-            return response()->json(['message' => 'Bad Request'], 400);
+            return errorResponse('Bad Request', 400);
         }
 
         if (!in_array($request['auth_token'], Tokens::pluck('token')->toArray())) {
-            return response()->json(['message' => 'Unauthorized Auth Token'], 401);
+            return errorResponse('Unauthorized Auth Token', 401);
         }
 
         $client = OrgClients::where('client_id', $request['client_id'])->where('client_secret', $request['client_secret'])->first();
 
         if (!$client) {
-            return response()->json(['message' => 'Invalid Client'], 401);
+            return errorResponse('Invalid Client', 401);
         }
 
         return response()->json([
@@ -48,7 +48,6 @@ class AuthController extends Controller
                 'client_id'=> $client->client_id,
             ]
         ]);
-
     }
 
     private function getUniqueId (): string

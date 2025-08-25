@@ -7,6 +7,7 @@ use App\Http\Controllers\Magnesia\Helpers\Message;
 use App\Http\Controllers\Magnesia\Helpers\MessageParser;
 use App\Models\OrgClients;
 use App\Models\Endpoint;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Arr;
 
@@ -129,11 +130,13 @@ class NatsEndpointController extends Controller
         }
     }
 
-    public function getInfo($id): JsonResponse
+    public function getInfo($uuid): JsonResponse
     {
         $relations = ['interface', 'memory', 'disk.currentUsage', 'powerCurrent.statusCurrent', 'cpuCurrent'];
 
-        return $this->successResponse('', Endpoint::with($relations)->findOrFail($id));
+        return successResponse('', Endpoint::with($relations)->where('uuid', $uuid)->firstOr(function () use ($uuid, $relations) {
+            throw new HttpResponseException(errorResponse('endpoint not found'));
+        }));
     }
 }
 

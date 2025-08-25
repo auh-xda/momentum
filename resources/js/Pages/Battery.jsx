@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { PieChart, Pie, Cell, Tooltip } from "recharts";
-import { Card, CardContent } from "@/components/ui/card";
 
 export default function BatteryStatus({ power }) {
     const [data, setData] = useState([]);

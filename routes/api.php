@@ -8,9 +8,6 @@ Route::any('/auth/request', [AuthController::class, 'handleAuthRequest']);
 
 Route::any('/auth/command', [AuthController::class, 'getCommand']);
 
-Route::any('/endpoint/{id}', [NatsEndpointController::class, 'getInfo']);
+Route::any('/endpoint/{uuid}', [NatsEndpointController::class, 'getInfo']);
 
-
-
-
-
+Route::fallback(fn() => invalidApiEndpoint());
