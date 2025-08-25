@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import PowerStatus from "../Components/PowerStatus.jsx";
+import MemoryStatus from "../Components/MemoryUsage.jsx";
+import DiskSpaceStatus from "../Components/DiskSpace.jsx";
+import CpuUsage from "../Components/CpuUsage.jsx";
+import NetworkInterfaces from "../Components/Interfaces.jsx";
 
-export default function Dashboard({ power }) {
+export default function Dashboard({ power, memory, disks, cpu, interfaces }) {
     const [isDark, setIsDark] = useState(false);
 
     useEffect(() => {
@@ -26,66 +30,29 @@ export default function Dashboard({ power }) {
             <div className="container-fluid p-3">
                 <div className="row g-3">
                     {/* Power */}
-                    <div className="col-sm-6 col-md-3">
-                        <PowerStatus power={power} />
-                    </div>
-
-                    {/* CPU */}
-                    <div className="col-sm-6 col-md-3">
-                        <div className={cardClass}>
-                            <div className="card-body p-3">
-                                <h6 className="card-title mb-1">🖥️ CPU Usage</h6>
-                                <p className="mb-0 fw-semibold">45%</p>
-                            </div>
-                        </div>
+                    <div className="col-sm-6 col-md-4">
+                        <PowerStatus power={power}/>
                     </div>
 
                     {/* Memory */}
-                    <div className="col-sm-6 col-md-3">
-                        <div className={cardClass}>
-                            <div className="card-body p-3">
-                                <h6 className="card-title mb-1">💾 Memory Usage</h6>
-                                <p className="mb-0 fw-semibold">3.2 GB / 8 GB</p>
-                            </div>
-                        </div>
+                    <div className="col-sm-6 col-md-4">
+                        <MemoryStatus memory={memory}></MemoryStatus>
                     </div>
+
+                    {/* Cpu */}
+                    <div className="col-sm-6 col-md-4">
+                        <CpuUsage cpu={cpu}></CpuUsage>
+                    </div>
+
 
                     {/* Disk */}
-                    <div className="col-sm-6 col-md-3">
-                        <div className={cardClass}>
-                            <div className="card-body p-3">
-                                <h6 className="card-title mb-1">📂 Disk Usage</h6>
-                                <p className="mb-0 fw-semibold">120 GB / 500 GB</p>
-                            </div>
-                        </div>
+                    <div className="col-sm-6 col-md-4">
+                        <DiskSpaceStatus disks={disks}></DiskSpaceStatus>
                     </div>
-                </div>
 
-                {/* Interfaces Section */}
-                <div className={cardClass + " mt-3"}>
-                    <div className="card-body p-3">
-                        <h6 className="card-title mb-2">🌐 Interfaces</h6>
-                        <table className={tableClass}>
-                            <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>IP</th>
-                                <th>Status</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>eth0</td>
-                                <td>192.168.1.10</td>
-                                <td><span className="badge bg-success">Up</span></td>
-                            </tr>
-                            <tr>
-                                <td>wlan0</td>
-                                <td>192.168.1.11</td>
-                                <td><span className="badge bg-danger">Down</span></td>
-                            </tr>
-                            </tbody>
-                        </table>
+                    {/* Interfaces */}
+                    <div className="col-sm-6 col-md-4">
+                        <NetworkInterfaces interfaces={interfaces}></NetworkInterfaces>
                     </div>
                 </div>
             </div>
