@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Momentum;
 
 use App\Http\Controllers\Controller;
 use App\Models\Endpoint;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\JsonResponse;
 
 
 class EndpointController extends Controller
@@ -38,12 +40,12 @@ class EndpointController extends Controller
         return inertia('Momentum');
     }
 
-    public function endpointList()
+    public function getInfo($uuid): JsonResponse
     {
-        $endpoints = Endpoint::paginate(10);
+        $relations = ['interface', 'memory', 'disk.currentUsage', 'powerCurrent.statusCurrent', 'cpuCurrent'];
 
-        return inertia('EndpointList', [
-            'endpoints' => $endpoints,
-        ]);
+        return successResponse('', Endpoint::with($relations)->where('uuid', $uuid)->firstOr(function () use ($uuid, $relations) {
+            throw new HttpResponseException(errorResponse('endpoint not found'));
+        }));
     }
 }

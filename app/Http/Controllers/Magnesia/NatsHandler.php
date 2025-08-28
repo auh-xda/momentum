@@ -26,55 +26,13 @@ class NatsHandler extends Controller
             return;
         }
 
-        switch ($this->message->identifier()) {
-            case 'intercept':
-                $this->saveInterceptions();
-                break;
+        match ($this->message->identifier()) {
+            'intercept' => $this->endpoint
+                ->setMessage($this->message)
+                ->create(),
 
-            case 'power_info' :
-                $this->handlePowerInfo();
-                break;
-
-            case 'installations' :
-                $this->handleInstallations();
-                break;
-
-            case "services" :
-                $this->handleServices();
-                break;
-
-            case "processes" :
-                $this->handleProcesses();
-                break;
-
-            default :
-                /** Mind your own bussiness */
-        }
-    }
-
-    private function saveInterceptions()
-    {
-        $this->endpoint->setMessage($this->message)->create();
-    }
-
-    private function handlePowerInfo()
-    {
-        dump("saving power info");
-    }
-
-    private function handleInstallations()
-    {
-        dump("saving sw installations");
-    }
-
-    private function handleServices()
-    {
-        dump("saving services");
-    }
-
-    private function handleProcesses()
-    {
-        dump("saving processes");
+            default => $this->message->ignore()
+        };
     }
 }
 

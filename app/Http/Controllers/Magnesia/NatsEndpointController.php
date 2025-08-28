@@ -4,11 +4,8 @@ namespace App\Http\Controllers\Magnesia;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Magnesia\Helpers\Message;
-use App\Http\Controllers\Magnesia\Helpers\MessageParser;
 use App\Models\OrgClients;
 use App\Models\Endpoint;
-use Illuminate\Http\Exceptions\HttpResponseException;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Arr;
 
 class NatsEndpointController extends Controller
@@ -128,15 +125,6 @@ class NatsEndpointController extends Controller
                 $i->ips()->updateOrcreate(['ip_address' => $ip]);
             }
         }
-    }
-
-    public function getInfo($uuid): JsonResponse
-    {
-        $relations = ['interface', 'memory', 'disk.currentUsage', 'powerCurrent.statusCurrent', 'cpuCurrent'];
-
-        return successResponse('', Endpoint::with($relations)->where('uuid', $uuid)->firstOr(function () use ($uuid, $relations) {
-            throw new HttpResponseException(errorResponse('endpoint not found'));
-        }));
     }
 }
 

@@ -63,4 +63,9 @@ class Message extends Controller {
     {
         return !$this->perfect();
     }
+
+    public function ignore() : void
+    {
+
+    }
 }
